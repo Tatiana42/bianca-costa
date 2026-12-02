@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://biancacostaterapeuta.com.br/sitemap.xml
+Sitemap: https://www.biancacostaterapeuta.com.br/sitemap.xml
