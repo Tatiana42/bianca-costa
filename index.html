@@ -398,12 +398,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   <div class="cc f rv"><span class="dt">💰 DIA 1 AO 7 DE CADA MÊS</span><h3>Abundância <em>Financeira Infinita</em></h3>
    <p>Grupo fechado de 7 dias corridos, com dicas diárias, para abrir e desbloquear os caminhos financeiros e atrair novas possibilidades.</p>
    <div class="chips"><span>Fechar negócios</span><span>Quitar dívidas</span><span>Conseguir emprego</span><span>Mais faturamento</span><span>Estabilidade</span><span>Limpeza energética</span></div>
-   <p class="nx">Próxima corrente começa em <b id="nf">–</b></p>
+   <p class="nx" id="nf">Próxima corrente começa em <b>–</b></p>
    <div class="sp"><b><s>R$97</s>R$ 45</b><a href="https://wa.me/5551982454958?text=Oi%2C%20Bianca%21%20Vi%20tua%20p%C3%A1gina%20e%20quero%20participar%20da%20Corrente%20da%20Prosperidade%20Financeira." target="_blank">Quero participar →</a></div></div>
   <div class="cc a rv"><span class="dt">💗 DIA 12 AO 18 DE CADA MÊS</span><h3>Relacionamento <em>Afetivo Próspero</em></h3>
    <p>Grupo fechado de 7 dias corridos, com dicas diárias, para quem está num relacionamento e para quem está solteira: abrir e desbloquear os caminhos afetivos.</p>
    <div class="chips"><span>Sorte no amor</span><span>Diálogo</span><span>Autoestima e brilho pessoal</span><span>Fortalecer a relação</span><span>Cura emocional</span></div>
-   <p class="nx">Próxima corrente começa em <b id="na">–</b></p>
+   <p class="nx" id="na">Próxima corrente começa em <b>–</b></p>
    <div class="sp"><b><s>R$97</s>R$ 45</b><a href="https://wa.me/5551982454958?text=Oi%2C%20Bianca%21%20Vi%20tua%20p%C3%A1gina%20e%20quero%20participar%20da%20Corrente%20do%20Relacionamento%20Afetivo%20Pr%C3%B3spero." target="_blank">Quero participar →</a></div></div>
  </div>
 </div></section>
@@ -484,15 +484,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 <footer><div class="wrap"><span>© Bianca Costa · Cartomante & Terapeuta Holística · @biancacostaterapeuta · Porto Alegre/RS</span><span>Experiência digital produzida por @fluxo.negócios</span></div></footer>
 <a class="wf" href="https://wa.me/5551982454958?text=Oi%2C%20Bianca%21%20Vi%20tua%20p%C3%A1gina%20e%20quero%20o%20combo%20Mesa%20Real%20%2B%20Ativa%C3%A7%C3%A3o%20Energ%C3%A9tica%20%28R%24%20300%29." target="_blank" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<script>
+/* datas: contagem para 2027 e correntes mensais (independente das animações) */
+(function(){
+ function p2(v){return (v<10?'0':'')+v}
+ function el(id){return document.getElementById(id)}
+ function tick(){
+  var d=new Date(2027,0,1,0,0,0).getTime()-Date.now();if(d<=0){var c=document.querySelector('.cd');if(c)c.style.display='none';return}
+  var v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+  for(var i=0;i<4;i++){var b=el('cd'+(i+1));if(b)b.textContent=p2(v[i])}
+ }
+ tick();setInterval(tick,1000);
+ function dm(x){return p2(x.getDate())+'/'+p2(x.getMonth()+1)}
+ function cor(id,ini,fim){
+  var box=el(id);if(!box)return;
+  var n=new Date(),hoje=new Date(n.getFullYear(),n.getMonth(),n.getDate()),dia=n.getDate();
+  if(dia>=ini&&dia<=fim){
+   var f=new Date(n.getFullYear(),n.getMonth(),fim),r=fim-dia;
+   box.innerHTML='<b>✨ Corrente em andamento</b> até '+dm(f)+(r==0?' (último dia!)':r==1?' (termina amanhã)':' (faltam '+(r+1)+' dias)')+'. Chama no WhatsApp pra entrar ainda nesta rodada.';
+   return;
+  }
+  var s=new Date(n.getFullYear(),n.getMonth()+(dia>fim?1:0),ini),e=new Date(s.getFullYear(),s.getMonth(),fim);
+  var k=Math.round((s-hoje)/864e5);
+  box.innerHTML='Próxima corrente: <b>'+dm(s)+' a '+dm(e)+'</b>'+(k==1?' (começa amanhã!)':' (faltam '+k+' dias)');
+ }
+ cor('nf',1,7);cor('na',12,18);
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const WA='https://wa.me/5551982454958',wa=t=>WA+'?text='+encodeURIComponent(t);
 addEventListener('scroll',()=>$('#nav').classList.toggle('on',scrollY>40));
-function tick(){let d=new Date(2027,0,1)-new Date();if(d<0)d=0;const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;
- [D,H,M,S].forEach((v,i)=>$('#cd'+(i+1)).textContent=String(v).padStart(2,'0'))}
-tick();setInterval(tick,1000);
+
 /* cartas */
 const C=[
  ['💗','Amor','O coração pede clareza. Antes de decidir, entenda o que essa relação está te mostrando.'],
@@ -510,8 +535,7 @@ function deal(){const mix=C.map((c,i)=>i).sort(()=>Math.random()-.5);
   $('#rbtn').href=wa(`Oi, Bianca! Vi tua página, escolhi a carta "${C[i][1]}" e quero aprofundar na consulta.`)});
  if(window.gsap)gsap.from('.fw',{y:-50,rotate:()=>Math.random()*20-10,opacity:0,stagger:.07,duration:.7,ease:'back.out(1.6)'})}
 deal();$('#again').onclick=deal;
-function nxt(day){const n=new Date();let d=new Date(n.getFullYear(),n.getMonth(),day);if(d<new Date(n.getFullYear(),n.getMonth(),n.getDate()))d=new Date(n.getFullYear(),n.getMonth()+1,day);const k=Math.round((d-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return k==0?'hoje!':k==1?'amanhã!':k+' dias ('+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+')'}
-$('#nf').textContent=nxt(1);$('#na').textContent=nxt(12);
+
 if($('#dom'))for(let i=0;i<0;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=-Math.random()*4+'s';dom.appendChild(s)}
 const hv=$('#hv');for(let i=0;i<14;i++){const s=document.createElement('i');s.className='spark';s.style.left=(5+Math.random()*90)+'%';s.style.top=(10+Math.random()*80)+'%';s.style.animationDelay=-Math.random()*3+'s';hv.appendChild(s)}
 if(window.gsap){gsap.registerPlugin(ScrollTrigger);
